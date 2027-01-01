@@ -32,6 +32,18 @@ $(function() {
 			});
 		};
 
+		self.onAfterBinding = function() {
+			if(self.settingsViewModel.settings.plugins.terminalcommandsextended.move_filters()){
+				if(VERSION.split(".")[0] == 1 && VERSION.split(".")[1] < 10){
+					$('#terminal-filterpanel').parent().prependTo('#term > div:nth-child(3) > div:nth-child(2)');
+				} else if(VERSION.split(".")[0] == 1 && VERSION.split(".")[1] >= 10){
+					$('#terminal-filterpanel').parent().prependTo('#term > div:nth-child(3) > div.hide');
+				} else {
+					console.log("unknown version compatibility for moving filters into advanced panel");
+				}
+			}
+		};
+
 		// Custom command list functions
 
 		self.showEditor = function(data) {
@@ -123,7 +135,7 @@ $(function() {
 			}
 			if (data.confirmation()) {
 				showConfirmationDialog({
-					message: data.message(),
+					message: _.escape(data.message()),
 					onproceed: function (e) {
 						OctoPrint.control.sendGcodeWithParameters(gcode_cmds, parameters);
 					}
