@@ -70,6 +70,11 @@ class terminalcommandsextendedPlugin(octoprint.plugin.SettingsPlugin,
                        "js/ko.iconpicker.js", "js/terminalcommandsextended.js"],
                 'css': css}
 
+    ##~~ TemplatePlugin mixin
+
+    def is_template_autoescaped(self):
+        return True
+
     ##~~ Softwareupdate hook
 
     def get_update_information(self):
@@ -78,11 +83,11 @@ class terminalcommandsextendedPlugin(octoprint.plugin.SettingsPlugin,
                                              'user': "jneilliii", 'repo': "OctoPrint-TerminalCommandsExtended",
                                              'current': self._plugin_version, 'stable_branch': {'name': "Stable",
                                                                                                 'branch': "master",
-                                                                                                'comittish': [
+                                                                                                'commitish': [
                                                                                                     "master"]},
                                              'prerelease_branches': [
                                                  {'name': "Release Candidate", 'branch': "rc",
-                                                  'comittish': ["rc", "master"]}
+                                                  'commitish': ["rc", "master"]}
                                              ],
                                              'pip': "https://github.com/jneilliii/OctoPrint-TerminalCommandsExtended/archive/{target_version}.zip"}}
 

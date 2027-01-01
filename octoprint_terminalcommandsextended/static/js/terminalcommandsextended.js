@@ -135,7 +135,7 @@ $(function() {
 			}
 			if (data.confirmation()) {
 				showConfirmationDialog({
-					message: data.message(),
+					message: _.escape(data.message()),
 					onproceed: function (e) {
 						OctoPrint.control.sendGcodeWithParameters(gcode_cmds, parameters);
 					}
